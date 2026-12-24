@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Feud Night</title>
+<style>
+body{margin:0;background:#071a42;color:white;font-family:Arial;text-align:center}
+header{padding:20px;color:#ffd34e;font-size:32px;font-weight:bold}
+h2{color:#ffd34e}
+main{max-width:950px;margin:auto;padding:15px}
+.panel{background:#10366e;border:3px solid #ffd34e;border-radius:15px;padding:18px;margin:15px auto}
+button,input{padding:12px;margin:5px;border-radius:8px;font-size:16px}
+button{background:#ffd34e;color:#071a42;border:0;font-weight:bold;cursor:pointer}
+input{max-width:95%}
+.hidden{display:none!important}
+#board{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px auto}
+.answer{background:#1456a1;border:2px solid #b8d5ff;border-radius:10px;padding:20px 8px;font-size:22px;font-weight:bold;min-height:35px}
+.covered{color:#ffd34e}
+.scorebar{display:flex;justify-content:space-around;gap:10px}
+.score{background:#071a42;border:2px solid #ffd34e;border-radius:10px;padding:12px;min-width:110px}
+.big{font-size:35px;font-weight:bold}
+.strikes{color:#ff5555;font-size:45px;min-height:55px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.controls button{font-size:14px}
+small{opacity:.8}
+</style>
+</head>
+<body>
+<header>FAMILY FEUD NIGHT</header>
+<main>
+<section id="setup" class="panel">
+<h2>Connect to Family Feud</h2>
+<p>Choose how this device will be used.</p>
+<button onclick="start('host')">HOST / CONTROLS</button>
+<button onclick="start('board')">TV GAME BOARD</button>
+<p id="status">Connecting to Firebase...</p>
+</section>
+
+<section id="room" class="panel hidden">
+<h2>Game Room</h2>
+<button id="create">Create New Game</button>
+<p>Or enter the room code:</p>
+<input id="roomcode" placeholder="ROOM CODE">
+<button id="join">Join Game</button>
+<p id="roomstatus"></p>
+</section>
+
+<section id="game" class="hidden">
+<div class="scorebar">
+<div class="score">TEAM RAMOS<div id="scoreA" class="big">0</div></div>
+<div class="score">ROUND<div id="roundNo" class="big">1</div><small id="mult">1×</small></div>
+<div class="score">TEAM NOT RAMOS<div id="scoreB" class="big">0</div></div>
+</div>
+<h2 id="question"></h2>
+<div id="turn"></div>
+<div id="strikes" class="strikes"></div>
+<div id="board"></div>
+</section>
+
+<section id="controls" class="panel hidden">
+<h2>HOST CONTROLS</h2>
+<p>Room code: <strong id="codeDisplay"></strong></p>
+<h3>Reveal the exact answer given</h3>
+<div id="answerButtons" class="controls"></div>
+<hr>
+<button onclick="setTurn('A')">Ramos turn</button>
+<button onclick="setTurn('B')">Not Ramos turn</button>
+<button onclick="addStrike()">Add Strike ✕</button>
+<button onclick="clearStrikes()">Clear Strikes</button>
+<br>
+<button onclick="award(false)">Award points to turn team</button>
+<button onclick="award(true)">Award points by steal</button>
+<br>
+<button onclick="nextRound()">Next Round</button>
+<button onclick="resetRound()">Reset Round</button>
+<p id="message"></p>
+</section>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDq5N3Q7CQsWpWRwolwmhpkaXkE_Ovg8ls",
+  authDomain: "family-feud-night-27d0f.firebaseapp.com",
+  databaseURL: "https://family-feud-night-27d0f-default-rtdb.firebaseio.com",
+  projectId: "family-feud-night-27d0f",
+  storageBucket: "family-feud-night-27d0f.firebasestorage.app",
+  messagingSenderId: "274289928538",
+  appId: "1:274289928538:web:e94c8474b33a252b356b63"
+};
+
+const rounds = [
+{q:"Name something people do as soon as they wake up.",a:[["Check their phone",30],["Use the bathroom",24],["Brush their teeth",18],["Make coffee",12],["Take a shower",9],["Get dressed",7]]},
+{q:"Name something people forget when leaving the house.",a:[["Keys",32],["Phone",25],["Wallet",18],["Lunch",10],["Sunglasses",8],["Water bottle",7]]},
+{q:"Name a food people often eat at a family gathering.",a:[["Chicken",25],["Pizza",20],["Tacos",18],["Burgers",14],["Pasta",13],["Dessert",10]]},
+{q:"Name something people do when they are bored.",a:[["Scroll on their phone",34],["Watch TV",22],["Eat",15],["Take a nap",11],["Play a game",10],["Call/text someone",8]]},
+{q:"Name something you might find in someone's car.",a:[["Phone charger",27],["Water bottle",21],["Napkins/tissues",18],["Sunglasses",14],["Snacks",11],["Jumper cables",9]]}
+];
+
+let db,ref,state,mode="host",room="";
+
+const $=id=>document.getElementById(id);
+
+firebase.initializeApp(firebaseConfig);
+firebase.auth().signInAnonymously()
+.then(()=>{db=firebase.database();$("status").textContent="Connected! Choose Host or TV Board."})
+.catch(e=>{$("status").textContent="Connection error: "+e.message});
+
+function show(id){["setup","room","game","controls"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function start(m){mode=m;show("room");}
+function fresh(){return {round:0,revealed:[],strikes:0,turn:"A",scores:{A:0,B:0},awarded:false}}
+function listen(code){
+ room=code.toUpperCase();
+ ref=db.ref("games/"+room);
+ ref.on("value",snap=>{
+ state=snap.val();
+ if(!state){$("roomstatus").textContent="Room not found.";return}
+ show("game");
+ $("controls").classList.toggle("hidden",mode!=="host");
+ $("codeDisplay").textContent=room;
+ render();
+ });
+}
+$("create").onclick=async()=>{
+ if(mode!=="host")return;
+ room=Math.random().toString(36).slice(2,8).toUpperCase();
+ ref=db.ref("games/"+room);
+ await ref.set(fresh());
+ listen(room);
+ $("roomstatus").textContent="Share this room code: "+room;
+};
+$("join").onclick=()=>{
+ let c=$("roomcode").value.trim();
+ if(c)listen(c);
+};
+function render(){
+ const r=rounds[state.round];
+ const mult=state.round<2?1:state.round<4?2:3;
+ $("scoreA").textContent=state.scores.A;
+ $("scoreB").textContent=state.scores.B;
+ $("roundNo").textContent=state.round+1;
+ $("mult").textContent=mult+"× points";
+ $("question").textContent=r.q;
+ $("turn").textContent=state.turn==="A"?"TEAM RAMOS":"TEAM NOT RAMOS";
+ $("strikes").textContent="✕ ".repeat(state.strikes);
+ $("board").innerHTML="";
+ r.a.forEach((a,i)=>{
+  let d=document.createElement("div");
+  d.className="answer "+(state.revealed.includes(i)?"":"covered");
+  d.textContent=state.revealed.includes(i)?(i+1+". "+a[0]+" — "+a[1]):"?????";
+  $("board").appendChild(d);
+ });
+ if(mode==="host"){
+  $("answerButtons").innerHTML="";
+  r.a.forEach((a,i)=>{
+   let b=document.createElement("button");
+   b.textContent=(i+1)+". "+a[0]+" ("+a[1]+")";
+   b.disabled=state.revealed.includes(i);
+   b.onclick=()=>ref.update({revealed:[...state.revealed,i]});
+   $("answerButtons").appendChild(b);
+  });
+ }
+}
+function setTurn(t){ref.update({turn:t})}
+function addStrike(){ref.update({strikes:Math.min(3,state.strikes+1)})}
+function clearStrikes(){ref.update({strikes:0})}
+function award(steal){
+ if(state.awarded)return;
+ const r=rounds[state.round];
+ const mult=state.round<2?1:state.round<4?2:3;
+ const points=state.revealed.reduce((s,i)=>s+r.a[i][1],0)*mult;
+ const team=steal?(state.turn==="A"?"B":"A"):state.turn;
+ const scores={...state.scores};
+ scores[team]+=points;
+ ref.update({scores,awarded:true});
+ $("message").textContent=points+" points awarded.";
+}
+function nextRound(){
+ if(state.round>=4){$("message").textContent="Survey rounds complete! Fast Money is next.";return}
+ ref.update({round:state.round+1,revealed:[],strikes:0,turn:"A",awarded:false});
+}
+function resetRound(){ref.update({revealed:[],strikes:0,awarded:false})}
+</script>
+</body>
+</html>
