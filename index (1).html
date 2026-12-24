@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171d30">
+<title>Family Survey Night</title>
+<style>
+:root{color-scheme:dark;--bg:#121728;--panel:#1e263a;--panel2:#273249;--text:#f8f4e9;--muted:#b5bfd0;--line:#37435b;--accent:#f4c66b;--teal:#9fe6d1;--red:#ff8c92;--radius:18px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18% 0%,#29364c 0%,transparent 50%),var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:11px 15px;font-weight:650;cursor:pointer;min-height:44px}button:hover:not(:disabled){background:#3b4963}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--accent);border-color:var(--accent);color:#212635}button.primary:hover:not(:disabled){background:#ffdb91}button.secondary{background:transparent}button.danger{color:var(--red)}button.active{border-color:var(--teal);color:var(--teal)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}input,select,textarea{width:100%;color:var(--text);background:#141b2d;border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:44px}textarea{resize:vertical}label{display:block;font-weight:650;font-size:.88rem;color:var(--muted)}label input,label select,label textarea{display:block;margin-top:6px}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.08;letter-spacing:-.04em;margin-bottom:12px}h2{font-size:1.42rem;letter-spacing:-.02em;margin-bottom:14px}h3{font-size:1rem;margin-bottom:10px}p{color:var(--muted);line-height:1.5;margin-bottom:14px}small,.muted{color:var(--muted)}.hidden,[hidden]{display:none!important}header{max-width:1150px;margin:auto;padding:22px 22px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;letter-spacing:-.03em;font-size:1.2rem}.brand span{color:var(--accent)}.connection{font-size:.82rem;color:var(--muted);text-align:right}.connection.online{color:var(--teal)}main{max-width:1150px;margin:auto;padding:16px 22px 40px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(17px,3vw,28px);margin-bottom:18px;box-shadow:0 18px 50px #0002}.hero{padding:clamp(24px,5vw,58px);margin:clamp(18px,5vh,70px) auto 0;max-width:780px}.hero p{max-width:540px}.rolegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.role{padding:21px;text-align:left;min-height:110px;display:flex;flex-direction:column;justify-content:center;gap:6px}.role strong{font-size:1.25rem}.role small{color:inherit;opacity:.8;font-weight:500}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{min-width:0}.row .grow{flex:1;min-width:150px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.three{display:grid;grid-template-columns:1fr 1fr minmax(105px,.55fr);gap:12px}.sectionHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.sectionHead h2,.sectionHead h3{margin:0}.pill{display:inline-flex;align-items:center;padding:6px 10px;border-radius:100px;border:1px solid var(--line);font-weight:700;font-size:.82rem;color:var(--teal)}.notice{margin-top:12px;min-height:20px;color:var(--teal);font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}.notice.error{color:var(--red)}.line{height:1px;background:var(--line);margin:18px 0}.question-card{border:1px solid var(--line);border-radius:13px;background:#192135;padding:15px;margin:12px 0}.question-card .question-head{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:12px}.question-card .question-head button{min-height:36px;padding:5px 9px;font-size:.82rem}.answer-edit{display:grid;grid-template-columns:1fr 90px 42px;gap:8px;align-items:center;margin-top:7px}.answer-edit button{padding:7px}.answer-edit input{min-height:40px;padding:8px 10px}.answer-edit:first-child{margin-top:3px}.field-labels{margin-top:14px;display:grid;grid-template-columns:1fr 90px 42px;gap:8px;font-size:.77rem;color:var(--muted);font-weight:700}.question-foot{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px}.question-foot button{min-height:36px;font-size:.82rem;padding:7px 10px}.details{border-top:1px solid var(--line);margin-top:20px;padding-top:15px}summary{cursor:pointer;color:var(--accent);font-weight:650}.details p{margin:12px 0}.sticky-actions{position:sticky;bottom:0;z-index:3;padding:12px;background:#1e263af5;border:1px solid var(--line);border-radius:13px;backdrop-filter:blur(12px);display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sticky-actions .primary{margin-left:auto}.roomcode{color:var(--accent);font-weight:850;letter-spacing:.14em;font-size:1.5rem}.board-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.board-top small{font-weight:650}.score-grid{display:grid;grid-template-columns:1fr minmax(100px,.62fr) 1fr;gap:12px}.score-card,.round-card{background:var(--panel);border:1px solid var(--line);padding:clamp(12px,2.4vw,24px);border-radius:15px;text-align:center;overflow-wrap:anywhere}.score-card.active-team{border:2px solid var(--teal);padding:calc(clamp(12px,2.4vw,24px) - 1px)}.score-card small,.round-card small{font-size:clamp(.72rem,1.4vw,1.05rem);display:block;font-weight:750}.score-number{font-size:clamp(2rem,5vw,3.7rem);font-weight:850;line-height:1.12;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.round-card .score-number{font-size:clamp(1.4rem,3vw,2.4rem)}.board-question{text-align:center;font-size:clamp(1.4rem,3.6vw,2.7rem);line-height:1.2;margin:24px 0 10px;letter-spacing:-.025em;overflow-wrap:anywhere}.board-status{text-align:center;color:var(--teal);font-weight:700;min-height:24px;margin:0 0 12px}.strikes{display:flex;align-items:center;justify-content:center;gap:10px;height:40px;margin-bottom:13px}.strike{width:35px;height:35px;display:grid;place-items:center;color:#6c7890;border:1px solid #4e5a72;border-radius:8px;font-size:25px;font-weight:850}.strike.hit{background:#7d293a;border-color:#fa9da3;color:#fff}.answer-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer-slot{min-height:clamp(64px,9vh,100px);display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;background:#273249;border:1px solid #485974;border-radius:14px;padding:15px;font-size:clamp(1rem,2.3vw,1.5rem);font-weight:750;overflow-wrap:anywhere}.answer-slot .num{width:32px;height:32px;display:grid;place-items:center;border-radius:7px;background:#172033;color:var(--muted);font-size:1rem}.answer-slot.covered{grid-template-columns:36px 1fr;color:#8a99b4;background:repeating-linear-gradient(135deg,#253047,#253047 10px,#263148 10px,#263148 20px)}.answer-slot.covered .answer-text{font-size:.9em;letter-spacing:.1em;text-align:center}.answer-slot.revealed{background:#294b46;border-color:#72b7a5}.answer-slot .points{font-size:1.35em;color:var(--teal)}.pot{text-align:center;color:var(--muted);font-size:1rem;margin:16px 0}.pot strong{color:var(--accent);font-size:1.3rem}.host-controls{margin:22px 0}.host-controls .answer-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}.host-controls .answer-buttons button{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px}.host-controls .answer-buttons button span{color:var(--accent)}.host-controls .answer-buttons button:disabled{opacity:.55}.control-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.control-grid button{width:100%}.winner{text-align:center;padding:45px 15px}.winner h2{font-size:clamp(2rem,6vw,4.8rem);color:var(--accent);overflow-wrap:anywhere}.join-panel{max-width:600px;margin:40px auto}.join-panel input{text-transform:uppercase;letter-spacing:.12em;font-size:1.5rem;font-weight:800}.join-panel button.primary{width:100%;margin-top:12px}.finish-actions{justify-content:center;margin-top:20px}.mobile-break{display:none}
+@media(max-width:720px){main{padding:10px 12px 28px}header{padding:16px 13px 9px}.columns,.three,.rolegrid{grid-template-columns:1fr}.hero{margin:16px auto}.role{min-height:88px}.answer-grid{grid-template-columns:1fr}.answer-slot{min-height:61px;padding:10px 12px}.score-grid{gap:6px;grid-template-columns:1fr 87px 1fr}.score-card,.round-card{padding:12px 6px}.score-card.active-team{padding:11px 5px}.board-question{margin:19px 0 7px}.host-controls .answer-buttons,.control-grid{grid-template-columns:1fr 1fr}.host-controls .answer-buttons button{font-size:.87rem}.sticky-actions .primary{flex:1;margin-left:0}.board-top button{padding:7px 9px;font-size:.78rem}.field-labels,.answer-edit{grid-template-columns:1fr 72px 40px}.question-card{padding:12px}.question-card .question-head button{padding:5px 7px}.connection{font-size:.75rem}}
+@media(min-width:800px) and (max-height:700px){body.board-mode header{padding-top:10px}body.board-mode main{padding-top:5px}.board-question{margin:14px 0 8px}.answer-slot{min-height:60px}.score-card,.round-card{padding:10px}.score-card.active-team{padding:9px}.strikes{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<header><div class="brand">Family <span>Survey Night</span></div><div class="connection" id="connection" role="status">Connecting…</div></header>
+<main>
+<section id="home" class="panel hero">
+<h1>Bring everyone together.</h1>
+<p>Play a survey-style team game with custom questions and a live board for the TV. Start on the host device.</p>
+<div class="rolegrid">
+<button class="role primary" id="hostRole"><strong>Host a game</strong><small>Choose questions, teams and control the rounds.</small></button>
+<button class="role" id="boardRole"><strong>Join as TV board</strong><small>Enter the room code to display the game.</small></button>
+</div>
+<div id="homeNotice" class="notice" role="status"></div>
+</section>
+<section id="join" class="panel join-panel hidden">
+<div class="sectionHead"><h2>Join the board</h2><button class="secondary" data-home>Back</button></div>
+<p>Enter the six-character code from the host. The display will follow their game automatically.</p>
+<label>Room code<input id="joinCode" placeholder="ABC123" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
+<button class="primary" id="joinBtn" disabled>Join room</button><div id="joinNotice" class="notice" role="status"></div>
+</section>
+<section id="setup" class="hidden">
+<div class="panel">
+<div class="sectionHead"><h2>Game setup</h2><button class="secondary" data-home>Back</button></div>
+<div id="resumeBox" class="hidden"><button id="resumeBtn">Resume last game</button><div class="line"></div></div>
+<div class="columns"><label>Team 1<input id="teamA" maxlength="40" value="Team Ramos"></label><label>Team 2<input id="teamB" maxlength="40" value="Team Not Ramos"></label></div>
+</div>
+<div class="panel">
+<div class="sectionHead"><h2>Questions &amp; game sets</h2><span class="pill" id="bankCount"></span></div>
+<p>Pick a fresh selection from the starter bank, load a saved set, or build your own. Suggested answer points are made up for fun, not verified survey data.</p>
+<div class="row"><label class="grow">Saved game sets<select id="savedSets"><option value="">Choose a saved set</option></select></label><button id="loadSet" style="align-self:flex-end">Load</button><button class="danger" id="deleteSet" style="align-self:flex-end">Delete</button></div>
+<div class="row" style="margin-top:12px"><label class="grow">Number of random questions<input type="number" id="randomCount" min="1" max="15" value="5"></label><button id="randomize" style="align-self:flex-end">Pick fresh questions</button></div>
+<div class="line"></div>
+<div class="sectionHead"><h3>Game questions</h3><span id="draftCount" class="pill"></span></div>
+<div id="editor"></div>
+<div class="row"><button id="addQuestion">+ Add question</button><button class="secondary" id="clearQuestions">Clear all</button></div>
+<div class="line"></div>
+<div class="row"><label class="grow">Save this game set as<input id="setName" maxlength="60" placeholder="Christmas game, Family reunion…"></label><button id="saveSet" style="align-self:flex-end">Save set</button><button id="exportSet" style="align-self:flex-end">Export JSON</button></div>
+<details class="details"><summary>Generate new questions with ChatGPT or import a set</summary>
+<p>Copy the prompt, paste it into ChatGPT, then copy the resulting JSON here. No API or paid integration is needed. Import replaces the questions in the editor, so save your current set first if you want to keep it.</p>
+<div class="row"><button id="copyPrompt">Copy ChatGPT prompt</button><button id="openChat">Open ChatGPT</button></div>
+<label style="margin-top:13px">Paste question JSON<textarea id="importText" rows="7" placeholder='[{"q":"Name something you take to a picnic.","a":[["Food",35],["Blanket",25],["Drinks",20],["Basket",10],["Napkins",6],["Sunscreen",4]]}]'></textarea></label>
+<div class="row" style="margin-top:8px"><button id="importSet">Import questions</button><label style="flex:1">Or select a JSON file<input id="importFile" type="file" accept=".json,application/json"></label></div>
+</details>
+<div id="setupNotice" class="notice" role="status"></div>
+</div>
+<div class="sticky-actions"><small id="startInfo">Review and save your questions.</small><button id="createRoom" class="primary" disabled>Create game room</button></div>
+<details class="panel details"><summary>Host storage &amp; Firebase setup</summary><p>Custom sets and active host answers are saved in this browser only. Export sets to back them up or move them to another device. Use the same host browser to resume a room. The TV receives the current question, revealed answers and scores, not your unrevealed custom answers.</p><p>For host-only database writes, use the following rules in Firebase Realtime Database → Rules. Existing rooms from the old version cannot resume using the new game; create a fresh room.</p><button id="copyRules">Copy recommended database rules</button><div id="rulesNotice" class="notice" role="status"></div></details>
+</section>
+<section id="game" class="hidden">
+<div class="board-top"><div><small>Room </small><strong class="roomcode" id="roomDisplay"></strong></div><div class="row"><button id="shareRoom" class="secondary">Copy join link</button><button id="fullscreen" class="secondary">Full screen</button><button id="leaveGame" class="secondary">Leave</button></div></div>
+<div id="gameNotice" class="notice" role="status"></div>
+<div class="score-grid">
+<div class="score-card" id="teamCardA"><small id="nameA"></small><div id="scoreA" class="score-number">0</div></div>
+<div class="round-card"><small>ROUND</small><div id="roundNumber" class="score-number"></div><small id="multiplier"></small></div>
+<div class="score-card" id="teamCardB"><small id="nameB"></small><div id="scoreB" class="score-number">0</div></div>
+</div>
+<div id="roundView">
+<h2 id="question" class="board-question"></h2><div id="turnStatus" class="board-status"></div>
+<div id="strikes" class="strikes" aria-label="Strikes"></div>
+<div id="answerGrid" class="answer-grid"></div>
+<div class="pot">Round points: <strong id="roundPot">0</strong></div>
+</div>
+<div id="winnerView" class="panel winner hidden"><p>Game complete</p><h2 id="winner"></h2><p id="winningScore"></p></div>
+<div id="controls" class="panel host-controls hidden">
+<div class="sectionHead"><h2>Host controls</h2><span class="pill">Host only</span></div>
+<div id="playingControls">
+<h3>Reveal an answer</h3><div id="answerButtons" class="answer-buttons"></div>
+<h3>Current turn &amp; strikes</h3><div class="control-grid"><button id="turnA"></button><button id="turnB"></button><button id="addStrike" class="danger">Add strike ×</button><button id="clearStrikes">Clear strikes</button></div>
+<div class="line"></div>
+<h3>Award round points</h3><div class="control-grid"><button class="primary" id="awardTurn">Award turn team</button><button id="awardSteal">Award steal</button></div>
+<div class="row" style="margin-top:14px"><button id="resetRound" class="secondary">Reset round</button><button id="nextRound" class="primary">Next round</button></div>
+</div>
+<div id="completedControls" class="hidden"><button class="primary" id="newGame">Create another game</button></div>
+<div class="line"></div><div class="columns"><label>Team 1 name<input maxlength="40" id="editTeamA"></label><label>Team 2 name<input maxlength="40" id="editTeamB"></label></div><button id="saveTeamNames" style="margin-top:10px">Update names on board</button>
+<div id="hostNotice" class="notice" role="status"></div>
+</div>
+</section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDq5N3Q7CQsWpWRwolwmhpkaXkE_Ovg8ls",
+  authDomain: "family-feud-night-27d0f.firebaseapp.com",
+  databaseURL: "https://family-feud-night-27d0f-default-rtdb.firebaseio.com",
+  projectId: "family-feud-night-27d0f",
+  storageBucket: "family-feud-night-27d0f.firebasestorage.app",
+  messagingSenderId: "274289928538",
+  appId: "1:274289928538:web:e94c8474b33a252b356b63"
+};
+const BANK=[
+{q:"Name something people do as soon as they wake up.",a:[["Check their phone",30],["Use the bathroom",24],["Brush their teeth",18],["Make coffee",12],["Take a shower",9],["Get dressed",7]]},
+{q:"Name something people forget when leaving the house.",a:[["Keys",32],["Phone",25],["Wallet",18],["Lunch",10],["Sunglasses",8],["Water bottle",7]]},
+{q:"Name a food people often eat at a family gathering.",a:[["Chicken",25],["Pizza",20],["Tacos",18],["Burgers",14],["Pasta",13],["Dessert",10]]},
+{q:"Name something people do when they are bored.",a:[["Scroll on their phone",34],["Watch TV",22],["Eat",15],["Take a nap",11],["Play a game",10],["Call or text someone",8]]},
+{q:"Name something you might find in someone's car.",a:[["Phone charger",27],["Water bottle",21],["Napkins or tissues",18],["Sunglasses",14],["Snacks",11],["Jumper cables",9]]},
+{q:"Name something that mysteriously disappears at a family cookout.",a:[["Dessert",28],["Ice",24],["Chips",18],["Paper plates",12],["The remote",10],["Serving spoon",8]]},
+{q:"Name something someone brings to a movie night.",a:[["Popcorn",35],["Candy",22],["Blanket",17],["Soda",12],["Pizza",8],["Pillow",6]]},
+{q:"Name something that makes a road trip feel longer.",a:[["Traffic",31],["Bathroom stops",23],["Getting lost",16],["Bad music",13],["Kids asking if we're there",10],["Construction",7]]},
+{q:"Name a chore people put off until the last minute.",a:[["Laundry",28],["Dishes",23],["Cleaning the bathroom",18],["Vacuuming",13],["Taking out trash",11],["Folding clothes",7]]},
+{q:"Name something you want nearby on a rainy day.",a:[["Umbrella",30],["Blanket",22],["Coffee or tea",18],["A good book",12],["Raincoat",10],["Snacks",8]]},
+{q:"Name something that gets passed around at a birthday party.",a:[["Cake",32],["Presents",24],["Phone for pictures",16],["Party food",12],["Balloons",9],["Party favors",7]]},
+{q:"Name a reason a family group chat might suddenly get busy.",a:[["Planning a gathering",30],["Someone shares good news",23],["Funny photo",18],["Birthday wishes",13],["Food plans",10],["Lost item",6]]},
+{q:"Name something you do right before guests arrive.",a:[["Clean the house",35],["Put food out",22],["Hide clutter",16],["Change clothes",10],["Light a candle",9],["Set the table",8]]},
+{q:"Name a food that tastes especially good straight from the oven.",a:[["Cookies",30],["Pizza",29],["Bread",17],["Brownies",12],["Pie",7],["Casserole",5]]},
+{q:"Name something people accidentally leave at someone else's house.",a:[["Phone charger",31],["Jacket",23],["Water bottle",18],["Shoes",12],["Keys",10],["Leftovers",6]]},
+{q:"Name something that can make a backyard party more fun.",a:[["Music",29],["Grill or food",26],["Games",20],["Pool",12],["Lights",8],["Fire pit",5]]},
+{q:"Name a task that is easier with a second person.",a:[["Moving furniture",31],["Carrying groceries",22],["Cooking",16],["Putting up decorations",13],["Assembling furniture",11],["Cleaning",7]]},
+{q:"Name something people buy when they stop at a gas station.",a:[["Gas",34],["Chips",19],["Soda",16],["Candy",13],["Coffee",11],["Water",7]]},
+{q:"Name something you might borrow from your neighbor.",a:[["Tools",32],["Sugar",21],["Ladder",17],["Lawn mower",13],["Extension cord",10],["Eggs",7]]},
+{q:"Name something people look forward to on a weekend.",a:[["Sleeping in",29],["No work",23],["Family time",19],["Eating out",12],["Watching sports",10],["Doing hobbies",7]]},
+{q:"Name something a person might look for under the couch.",a:[["Remote",32],["Coins",21],["Phone",18],["Toy",14],["Keys",9],["Sock",6]]},
+{q:"Name something you would pack for a day at the beach.",a:[["Towel",29],["Sunscreen",24],["Bathing suit",17],["Water",13],["Snacks",10],["Beach chair",7]]},
+{q:"Name something you do to make a house feel cozy.",a:[["Turn on warm lights",26],["Use blankets",24],["Light a candle",18],["Decorate",14],["Play music",10],["Bake something",8]]},
+{q:"Name a reason people take a picture of their food.",a:[["Share on social media",32],["It looks delicious",24],["Special occasion",16],["Remember the restaurant",12],["Send to family",10],["Show their cooking",6]]},
+{q:"Name something you might do while waiting for dinner to be ready.",a:[["Watch TV",27],["Chat",22],["Check phone",20],["Set the table",15],["Snack",10],["Help cook",6]]},
+{q:"Name something you check before leaving for a vacation.",a:[["Weather",27],["Luggage",23],["Doors locked",20],["Travel documents",14],["Car or flights",10],["Lights off",6]]},
+{q:"Name something children are excited to find in a lunchbox.",a:[["Cookies",30],["Chips",22],["Candy",17],["Pizza",14],["Juice box",10],["Fruit snacks",7]]},
+{q:"Name something people keep in a kitchen junk drawer.",a:[["Batteries",28],["Scissors",23],["Pens",18],["Rubber bands",13],["Tape",11],["Old keys",7]]},
+{q:"Name something that can go wrong when taking a family photo.",a:[["Someone blinks",30],["Someone is missing",22],["Kids won't smile",18],["Blurry picture",14],["Someone looks away",10],["Bad lighting",6]]},
+{q:"Name something that makes a long line easier to tolerate.",a:[["Talking with someone",28],["Looking at phone",26],["Music",18],["A snack",12],["Sitting down",9],["People watching",7]]},
+{q:"Name something people try to finish before a holiday.",a:[["Shopping",32],["Cleaning",21],["Cooking",18],["Wrapping gifts",14],["Decorating",9],["Travel planning",6]]},
+{q:"Name something that gets everyone laughing at a family gathering.",a:[["Old stories",30],["Funny pictures",23],["Jokes",19],["Kids being silly",12],["Games",10],["Dancing",6]]},
+{q:"Name something people reach for when they are chilly.",a:[["Blanket",32],["Sweater",24],["Hot drink",17],["Coat",12],["Socks",9],["Heater",6]]},
+{q:"Name something that people save from a memorable trip.",a:[["Photos",34],["Souvenirs",23],["Ticket stubs",15],["Postcards",12],["Magnets",10],["Receipts",6]]},
+{q:"Name something you might hear at a busy dinner table.",a:[["Conversation",29],["Laughter",23],["Clinking dishes",18],["Pass the food",13],["Kids talking",10],["Chair scraping",7]]},
+{q:"Name something people do to celebrate a small win.",a:[["Tell someone",28],["High five",24],["Treat themselves",18],["Dance",13],["Smile",10],["Take a picture",7]]}
+];
+const RULES={"rules":{"games":{"$room":{".read":"auth != null",".write":"auth != null && ((!data.exists() && newData.child('hostUid').val() === auth.uid) || (data.child('hostUid').val() === auth.uid && newData.child('hostUid').val() === auth.uid))"}}}};
+const PROMPT='Create 10 original, family-friendly survey-style game questions with exactly six plausible answers each. Use clearly hypothetical estimated point values, positive whole numbers totaling exactly 100 per question, highest first. Do not copy published game-show questions or claim that the points came from a real survey. Output only valid JSON as an array: [{"q":"Question text","a":[["Answer 1",30],["Answer 2",25],["Answer 3",18],["Answer 4",12],["Answer 5",9],["Answer 6",6]]}]. No Markdown or extra text.';
+const $=id=>document.getElementById(id),clone=x=>JSON.parse(JSON.stringify(x)),PREFIX="family-survey-night-v2:";
+function load(key,fallback){try{const raw=localStorage.getItem(PREFIX+key);return raw?JSON.parse(raw):fallback}catch(e){return fallback}}
+function save(key,data){try{localStorage.setItem(PREFIX+key,JSON.stringify(data));return true}catch(e){return false}}
+function drop(key){try{localStorage.removeItem(PREFIX+key)}catch(e){}}
+function msg(id,text,error=false){const el=$(id);el.textContent=text;el.classList.toggle("error",error)}
+function show(id){["home","join","setup","game"].forEach(x=>$(x).classList.toggle("hidden",x!==id));document.body.classList.toggle("board-mode",id==="game"&&mode==="board");window.scrollTo(0,0)}
+function normalize(raw){
+ if(!Array.isArray(raw)||raw.length<1||raw.length>30)throw Error("Use 1–30 questions per set.");
+ return raw.map((r,i)=>{
+  let q=typeof r.q==="string"?r.q.trim():"";if(!q||q.length>250)throw Error("Question "+(i+1)+" needs text (maximum 250 characters).");
+  if(!Array.isArray(r.a)||r.a.length<2||r.a.length>8)throw Error("Question "+(i+1)+" needs 2–8 answers.");
+  let seen=new Set();const a=r.a.map((v,j)=>{if(!Array.isArray(v)||typeof v[0]!=="string"||!v[0].trim()||v[0].trim().length>100)throw Error("Question "+(i+1)+", answer "+(j+1)+" needs text (maximum 100 characters).");
+    let name=v[0].trim(),p=Number(v[1]);if(v[1]===""||v[1]===null||!Number.isInteger(p)||p<1||p>100)throw Error("Question "+(i+1)+", answer "+(j+1)+" needs 1–100 whole-number points.");
+    if(seen.has(name.toLowerCase()))throw Error("Question "+(i+1)+" has duplicate answers.");seen.add(name.toLowerCase());return [name,p];});
+  return {q,a};
+ });
+}
+function newQuestion(){return{q:"",a:Array.from({length:6},()=>["",""])}}
+function shuffled(xs){let a=[...xs];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let draft=[],sets=load("sets",[]),db,uid,ready=false,mode="",room="",ref=null,state=null,privateRounds=null,busy=false,listenerToken=0,joining=false;
+if(!Array.isArray(sets))sets=[];
+function randomDraft(){
+ let n=Number($("randomCount").value);if(!Number.isInteger(n)||n<1||n>15){msg("setupNotice","Choose 1–15 random questions.",true);return}
+ let used=load("used",[]);if(!Array.isArray(used))used=[];
+ let fresh=shuffled(BANK.map((_,i)=>i).filter(i=>!used.includes(i))),chosen=fresh.slice(0,n);
+ let cycled=chosen.length<n;if(cycled){chosen.push(...shuffled(BANK.map((_,i)=>i).filter(i=>!chosen.includes(i))).slice(0,n-chosen.length));}
+ draft=clone(chosen.map(i=>BANK[i]));$("setName").value="";renderEditor();msg("setupNotice",cycled?"Starter bank is cycling again. Previously played questions may reappear.":"Fresh selection ready. Edit any question before starting.");
+}
+function markPlayed(rounds){let used=load("used",[]);if(!Array.isArray(used))used=[];let ids=rounds.map(r=>BANK.findIndex(b=>b.q===r.q)).filter(i=>i>=0);let union=[...new Set([...used,...ids])];save("used",union.length>=BANK.length?ids:union)}
+function renderSetList(){const sel=$("savedSets"),old=sel.value;sel.replaceChildren(new Option("Choose a saved set",""));sets.forEach((s,i)=>sel.add(new Option(s.name,i)));if(sets[Number(old)]&&old!=="")sel.value=old;updateSetup()}
+function updateSetup(){ $("bankCount").textContent=BANK.length+" starter questions";$("draftCount").textContent=draft.length+" questions";$("createRoom").disabled=!ready||busy||draft.length===0;$("loadSet").disabled=$("savedSets").value==="";$("deleteSet").disabled=$("savedSets").value==="";$("addQuestion").disabled=draft.length>=30;$("startInfo").textContent=ready?draft.length+" questions • live room":"Connecting to Firebase…";const active=load("active",null);$("resumeBox").classList.toggle("hidden",!active||!uid||active.uid!==uid);$("resumeBtn").disabled=!ready||busy}
+function el(tag,attrs={},txt){let node=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>{if(k==="class")node.className=v;else node.setAttribute(k,v)});if(txt!==undefined)node.textContent=txt;return node}
+function action(txt,handler,cls="secondary"){const b=el("button",{type:"button",class:cls},txt);b.onclick=handler;return b}
+function renderEditor(){
+ const container=$("editor");container.replaceChildren();
+ draft.forEach((r,i)=>{
+  const card=el("article",{class:"question-card"}),head=el("div",{class:"question-head"}),title=el("strong",{},"Round "+(i+1)),buttons=el("div",{class:"row"});
+  let up=action("↑",()=>{[draft[i-1],draft[i]]=[draft[i],draft[i-1]];renderEditor()});up.disabled=i===0;up.setAttribute("aria-label","Move question up");
+  let down=action("↓",()=>{[draft[i+1],draft[i]]=[draft[i],draft[i+1]];renderEditor()});down.disabled=i===draft.length-1;down.setAttribute("aria-label","Move question down");
+  buttons.append(up,down,action("Remove",()=>{draft.splice(i,1);renderEditor()},"danger"));head.append(title,buttons);card.append(head);
+  let q=el("input",{placeholder:"Name something…",maxlength:"250","aria-label":"Question "+(i+1)});q.value=r.q;q.oninput=()=>r.q=q.value;card.append(q);
+  let labels=el("div",{class:"field-labels"});labels.append(el("span",{},"Answer"),el("span",{},"Points"),el("span",{},""));card.append(labels);
+  let total=el("small"),updateTotal=()=>{const sum=r.a.reduce((s,v)=>s+(Number(v[1])||0),0);total.textContent="Total: "+sum+" points";total.style.color=sum===100?"var(--teal)":"var(--muted)"};
+  r.a.forEach((pair,j)=>{const row=el("div",{class:"answer-edit"}),name=el("input",{placeholder:"Answer "+(j+1),maxlength:"100","aria-label":"Round "+(i+1)+" answer "+(j+1)}),points=el("input",{type:"number",inputmode:"numeric",min:"1",max:"100",placeholder:"0","aria-label":"Round "+(i+1)+" answer "+(j+1)+" points"});
+   name.value=pair[0];points.value=pair[1];name.oninput=()=>pair[0]=name.value;points.oninput=()=>{pair[1]=points.value;updateTotal()};let remove=action("×",()=>{r.a.splice(j,1);renderEditor()});remove.disabled=r.a.length<=2;remove.setAttribute("aria-label","Remove answer "+(j+1));row.append(name,points,remove);card.append(row)});
+  let foot=el("div",{class:"question-foot"}),add=action("+ Add answer",()=>{r.a.push(["",""]);renderEditor()});add.disabled=r.a.length>=8;updateTotal();foot.append(total,add);card.append(foot);container.append(card);
+ });
+ if(!draft.length)container.append(el("p",{},"No questions yet. Add one or pick a fresh selection."));
+ updateSetup();
+}
+function showSetup(){mode="host";show("setup");if(!draft.length)randomDraft();else renderEditor();renderSetList()}
+function getTeams(a="teamA",b="teamB"){const A=$(a).value.trim(),B=$(b).value.trim();if(!A||!B)throw Error("Please enter both team names.");if(A.toLowerCase()===B.toLowerCase())throw Error("Choose two different team names.");return {A,B}}
+function code(){const bytes=new Uint8Array(6);crypto.getRandomValues(bytes);return [...bytes].map(n=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[n%32]).join("")}
+function roundData(rounds,i){return {round:i,question:rounds[i].q,answerCount:rounds[i].a.length,multiplier:i<2?1:i<4?2:3,revealed:null,strikes:0,turn:"A",awarded:false,awardedTo:null,awardedPoints:null}}
+function detach(){listenerToken++;if(ref)ref.off();ref=null;state=null;room="";joining=false}
+function goHome(){detach();mode="";privateRounds=null;show("home");msg("homeNotice","")}
+function validState(v){return v&&v.version===2&&typeof v.hostUid==="string"&&v.teams&&v.scores&&Number.isInteger(v.answerCount)&&v.answerCount>=2&&v.answerCount<=8&&Number.isInteger(v.round)&&Number.isInteger(v.totalRounds)&&typeof v.question==="string"&&v.round>=0&&v.round<v.totalRounds}
+function attach(c){
+ detach();room=c;let token=listenerToken;ref=db.ref("games/"+c);joining=true;updateSetup();
+ ref.on("value",snap=>{
+  if(token!==listenerToken)return;const s=snap.val();
+  if(!validState(s)){const id=mode==="host"?"setupNotice":"joinNotice";msg(id,s?"This room uses the older game version. Ask the host to create a new room.":"Room not found. Double-check the code.",true);if(!$("game").classList.contains("hidden")){show(mode==="host"?"setup":"join");}detach();updateSetup();updateJoin();return}
+  if(mode==="host"&&(s.hostUid!==uid||!privateRounds||privateRounds.length!==s.totalRounds)){msg("setupNotice","This room can only be hosted from the original browser with its saved questions.",true);detach();updateSetup();return}
+  const first=joining;joining=false;state=s;busy=false;
+  if(first){show("game");msg("gameNotice","");msg("hostNotice","");$("editTeamA").value=s.teams.A;$("editTeamB").value=s.teams.B;}
+  renderGame();updateSetup();updateJoin();
+ },err=>{const id=(!$("game").classList.contains("hidden"))?"gameNotice":mode==="host"?"setupNotice":"joinNotice";msg(id,"Connection error: "+err.message,true);busy=false;detach();updateSetup();updateJoin()})
+}
+function updateJoin(){$("joinBtn").disabled=!ready||joining}
+async function createRoom(){
+ if(!ready||busy)return;let rounds,teams;
+ try{rounds=normalize(draft);teams=getTeams()}catch(e){msg("setupNotice",e.message,true);return}
+ busy=true;updateSetup();msg("setupNotice","Creating room…");
+ try{
+  let made=false,c;
+  for(let n=0;n<5&&!made;n++){c=code();const initial={version:2,hostUid:uid,totalRounds:rounds.length,teams,scores:{A:0,B:0},finished:false,...roundData(rounds,0)};
+   const local={uid,room:c,rounds};if(!save("pending",local))throw Error("Browser storage is unavailable. Enable local storage before hosting.");
+   const result=await db.ref("games/"+c).transaction(v=>v===null?initial:undefined,undefined,false);made=result.committed;}
+  if(!made)throw Error("Could not create a unique room. Please try again.");
+  if(!save("active",{uid,room:c,rounds}))throw Error("Couldn't save the active game in this browser.");
+  drop("pending");save("teams",teams);markPlayed(rounds);privateRounds=rounds;mode="host";attach(c);
+ }catch(e){busy=false;updateSetup();msg("setupNotice","Couldn't create a room: "+e.message,true)}
+}
+function joinRoom(){if(!ready||joining)return;let c=$("joinCode").value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c)){msg("joinNotice","Enter a six-character room code.",true);return}mode="board";msg("joinNotice","Joining…");attach(c);updateJoin()}
+function resumeRoom(){let active=load("active",null);if(!active||active.uid!==uid||!ready){msg("setupNotice","No game from this host browser is available.",true);return}try{privateRounds=normalize(active.rounds)}catch(e){msg("setupNotice","The saved game could not be restored.",true);return}mode="host";attach(active.room)}
+function visibleAnswers(s){return s.revealed&&typeof s.revealed==="object"?s.revealed:{}}
+function pot(s){return Object.values(visibleAnswers(s)).reduce((sum,x)=>sum+(Number(x&&x.points)||0),0)*s.multiplier}
+function renderGame(){
+ const s=state;if(!s)return;const rev=visibleAnswers(s),isHost=mode==="host"&&s.hostUid===uid,locked=!ready||busy||s.finished;
+ $("roomDisplay").textContent=room;$("nameA").textContent=s.teams.A;$("nameB").textContent=s.teams.B;$("scoreA").textContent=s.scores.A;$("scoreB").textContent=s.scores.B;$("teamCardA").classList.toggle("active-team",s.turn==="A"&&!s.finished);$("teamCardB").classList.toggle("active-team",s.turn==="B"&&!s.finished);$("roundNumber").textContent=(s.round+1)+"/"+s.totalRounds;$("multiplier").textContent=s.multiplier+"× points";
+ $("roundView").classList.toggle("hidden",s.finished);$("winnerView").classList.toggle("hidden",!s.finished);$("controls").classList.toggle("hidden",!isHost);$("shareRoom").classList.toggle("hidden",!isHost);$("playingControls").classList.toggle("hidden",s.finished);$("completedControls").classList.toggle("hidden",!s.finished);
+ if(s.finished){let win=s.scores.A===s.scores.B?"It's a tie!":(s.scores.A>s.scores.B?s.teams.A:s.teams.B)+" wins!";$("winner").textContent=win;$("winningScore").textContent=s.scores.A+" – "+s.scores.B}
+ $("question").textContent=s.question;$("turnStatus").textContent=s.awarded?s.teams[s.awardedTo]+" earned "+s.awardedPoints+" points":s.teams[s.turn]+"'s turn";$("roundPot").textContent=s.awarded?s.awardedPoints:pot(s);
+ $("strikes").replaceChildren();for(let i=0;i<3;i++)$("strikes").append(el("span",{class:"strike"+(i<s.strikes?" hit":""),"aria-hidden":"true"},"×"));$("strikes").setAttribute("aria-label",s.strikes+" strikes");
+ $("answerGrid").replaceChildren();for(let i=0;i<s.answerCount;i++){const a=rev[i],slot=el("div",{class:"answer-slot "+(a?"revealed":"covered")});slot.append(el("div",{class:"num"},i+1),el("div",{class:"answer-text"},a?a.text:"• • •"));if(a)slot.append(el("div",{class:"points"},a.points));$("answerGrid").append(slot)}
+ if(!isHost)return;
+ const current=privateRounds[s.round];$("answerButtons").replaceChildren();if(current)current.a.forEach((a,i)=>{const b=action("",()=>reveal(i),"");b.append(el("div",{},(i+1)+". "+a[0]),el("span",{},a[1]));b.disabled=locked||!!rev[i];$("answerButtons").append(b)});
+ $("turnA").textContent=s.teams.A;$("turnB").textContent=s.teams.B;$("turnA").classList.toggle("active",s.turn==="A");$("turnB").classList.toggle("active",s.turn==="B");
+ ["turnA","turnB","addStrike","clearStrikes","awardTurn","awardSteal","resetRound"].forEach(id=>$(id).disabled=locked||s.awarded);
+ $("addStrike").disabled=locked||s.awarded||s.strikes>=3;$("clearStrikes").disabled=locked||s.awarded||s.strikes===0;
+ $("awardTurn").textContent="Award "+s.teams[s.turn];$("awardSteal").textContent="Steal: "+s.teams[s.turn==="A"?"B":"A"];
+ $("nextRound").textContent=s.round===s.totalRounds-1?"Finish game":"Next round";$("nextRound").disabled=locked||!s.awarded;$("saveTeamNames").disabled=!ready||busy;
+}
+async function mutate(fn){
+ if(!ready||busy||mode!=="host"||!state||!ref||state.hostUid!==uid)return;
+ let round=state.round,activeRef=ref;busy=true;renderGame();msg("hostNotice","");
+ try{const result=await activeRef.transaction(v=>{if(!validState(v)||v.hostUid!==uid||v.round!==round)return;return fn(v)},undefined,false);if(!result.committed)msg("hostNotice","That action is no longer available. Check the current round.",true)}
+ catch(e){msg("hostNotice","Update failed: "+e.message,true)}
+ finally{busy=false;if(state&&ref===activeRef)renderGame()}
+}
+function reveal(i){const a=privateRounds[state.round].a[i];mutate(v=>{if(v.finished||visibleAnswers(v)[i])return;v.revealed={...visibleAnswers(v),[i]:{text:a[0],points:a[1]}};return v})}
+function setTurn(t){mutate(v=>{if(v.awarded||v.finished)return;v.turn=t;return v})}
+function strike(clear){mutate(v=>{if(v.awarded||v.finished)return;v.strikes=clear?0:Math.min(3,v.strikes+1);return v})}
+function award(steal){mutate(v=>{if(v.awarded||v.finished)return;const t=steal?(v.turn==="A"?"B":"A"):v.turn,p=pot(v);v.scores[t]+=p;v.awarded=true;v.awardedTo=t;v.awardedPoints=p;return v})}
+function next(){mutate(v=>{if(!v.awarded||v.finished)return;if(v.round===v.totalRounds-1){v.finished=true;return v}return {...v,...roundData(privateRounds,v.round+1)}})}
+function reset(){if(!confirm("Clear reveals and strikes for this unscored round?"))return;mutate(v=>{if(v.awarded||v.finished)return;v.revealed=null;v.strikes=0;return v})}
+async function copy(txt,id){try{await navigator.clipboard.writeText(txt);msg(id,"Copied!")}catch(e){window.prompt("Copy this text:",txt)}}
+function exportJSON(){try{const questions=normalize(draft),name=$("setName").value.trim()||"survey-game-set",url=URL.createObjectURL(new Blob([JSON.stringify({name,questions},null,2)],{type:"application/json"})),a=el("a",{href:url,download:name.replace(/[^a-z0-9-]+/gi,"-")+".json"});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);msg("setupNotice","Game set exported.")}catch(e){msg("setupNotice",e.message,true)}}
+function importJSON(raw){try{const cleaned=raw.trim().replace(/^\x60\x60\x60(?:json)?\s*/i,"").replace(/\s*\x60\x60\x60$/,""),data=JSON.parse(cleaned),questions=normalize(Array.isArray(data)?data:data.questions);if(draft.length&&!confirm("Replace the questions currently in the editor?"))return;draft=questions;$("setName").value=typeof data.name==="string"?data.name.slice(0,60):"";renderEditor();msg("setupNotice","Imported "+draft.length+" questions. Review and save your new set.");$("editor").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){msg("setupNotice","Couldn't import: "+e.message,true)}}
+$("hostRole").onclick=showSetup;$("boardRole").onclick=()=>{mode="board";show("join");updateJoin()};document.querySelectorAll("[data-home]").forEach(b=>b.onclick=goHome);
+$("joinBtn").onclick=joinRoom;$("joinCode").addEventListener("keydown",e=>{if(e.key==="Enter")joinRoom()});$("createRoom").onclick=createRoom;$("resumeBtn").onclick=resumeRoom;$("randomize").onclick=()=>{if(!draft.length||confirm("Replace the questions in the editor with a fresh random selection?"))randomDraft()};
+$("addQuestion").onclick=()=>{if(draft.length<30){draft.push(newQuestion());renderEditor();$("editor").lastElementChild.scrollIntoView({behavior:"smooth",block:"center"})}};$("clearQuestions").onclick=()=>{if(confirm("Clear all questions from the editor? Saved sets will not change.")){draft=[];renderEditor();msg("setupNotice","Editor cleared.")}};
+$("savedSets").onchange=updateSetup;$("loadSet").onclick=()=>{let i=$("savedSets").value;if(i===""||!sets[i])return;if(draft.length&&!confirm("Replace the current editor with this saved set?"))return;try{draft=normalize(sets[i].questions);$("setName").value=sets[i].name;renderEditor();msg("setupNotice","Loaded "+sets[i].name+".")}catch(e){msg("setupNotice",e.message,true)}};
+$("saveSet").onclick=()=>{try{let name=$("setName").value.trim();if(!name)throw Error("Enter a name for this game set.");let questions=normalize(draft),i=sets.findIndex(s=>s.name.toLowerCase()===name.toLowerCase()),nextSets=clone(sets);if(i>=0){if(!confirm("Replace saved set "+name+"?"))return;nextSets[i]={name,questions}}else{nextSets.push({name,questions});i=nextSets.length-1}if(!save("sets",nextSets))throw Error("This browser could not save the set. Export JSON instead.");sets=nextSets;renderSetList();$("savedSets").value=i;updateSetup();msg("setupNotice","Saved "+name+" on this browser.")}catch(e){msg("setupNotice",e.message,true)}};
+$("deleteSet").onclick=()=>{const i=$("savedSets").value;if(i===""||!sets[i]||!confirm("Delete saved set "+sets[i].name+"?"))return;let nextSets=clone(sets);nextSets.splice(Number(i),1);if(!save("sets",nextSets)){msg("setupNotice","Couldn't save changes.",true);return}sets=nextSets;$("savedSets").value="";renderSetList();msg("setupNotice","Saved set deleted.")};
+$("exportSet").onclick=exportJSON;$("copyPrompt").onclick=()=>copy(PROMPT,"setupNotice");$("openChat").onclick=()=>window.open("https://chatgpt.com/","_blank","noopener,noreferrer");$("importSet").onclick=()=>importJSON($("importText").value);$("importFile").onchange=async e=>{const f=e.target.files[0];if(f){try{importJSON(await f.text())}catch(err){msg("setupNotice",err.message,true)}e.target.value=""}};$("copyRules").onclick=()=>copy(JSON.stringify(RULES,null,2),"rulesNotice");
+$("turnA").onclick=()=>setTurn("A");$("turnB").onclick=()=>setTurn("B");$("addStrike").onclick=()=>strike(false);$("clearStrikes").onclick=()=>strike(true);$("awardTurn").onclick=()=>award(false);$("awardSteal").onclick=()=>award(true);$("resetRound").onclick=reset;$("nextRound").onclick=next;
+$("saveTeamNames").onclick=()=>{try{const teams=getTeams("editTeamA","editTeamB");mutate(v=>{v.teams=teams;return v});save("teams",teams)}catch(e){msg("hostNotice",e.message,true)}};
+$("leaveGame").onclick=()=>{if(mode==="host"&&!confirm("Leave this room? You can resume from this browser."))return;goHome()};$("newGame").onclick=()=>{detach();privateRounds=null;draft=[];showSetup()};
+$("shareRoom").onclick=()=>{if(location.protocol==="file:"){msg("gameNotice","Open your published GitHub Pages site to share its room link.",true);return}const url=new URL(location.href);url.search="";url.hash="";url.searchParams.set("room",room);copy(url.href,"gameNotice")};
+$("fullscreen").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else msg("gameNotice","Full-screen mode isn't supported by this browser.")}catch(e){msg("gameNotice","Full-screen mode isn't available.")}};
+const savedTeams=load("teams",null);if(savedTeams){$("teamA").value=savedTeams.A||"Team Ramos";$("teamB").value=savedTeams.B||"Team Not Ramos"}
+const linkRoom=new URLSearchParams(location.search).get("room");if(linkRoom&&/^[A-Z0-9]{6}$/i.test(linkRoom)){mode="board";$("joinCode").value=linkRoom.toUpperCase();show("join")}
+async function init(){
+ try{
+  if(typeof firebase==="undefined")throw Error("Firebase scripts did not load. Check your internet connection and refresh.");
+  firebase.initializeApp(firebaseConfig);const auth=firebase.auth();await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);await auth.signInAnonymously();uid=auth.currentUser.uid;db=firebase.database();
+  db.ref(".info/connected").on("value",snap=>{ready=snap.val()===true;$("connection").textContent=ready?"Connected":"Reconnecting…";$("connection").classList.toggle("online",ready);updateSetup();updateJoin();if(state)renderGame();if(ready&&mode==="board"&&linkRoom&&!ref&&!joining&&!$("join").classList.contains("hidden")){ /* user clicks Join to confirm */ }});
+ }catch(e){$("connection").textContent="Connection failed";const detail="Firebase connection error: "+e.message;msg("homeNotice",detail,true);msg("setupNotice",detail,true);msg("joinNotice",detail,true)}
+}
+renderSetList();updateSetup();init();
+</script>
+</body>
+</html>
